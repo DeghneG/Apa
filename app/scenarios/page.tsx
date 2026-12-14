@@ -36,9 +36,9 @@ export default function Scenarios() {
     setBusy(true); setNote("");
     const r = await ai<any>({ kind: "scenario", avoid: list.map((s) => s.title) });
     setBusy(false);
-    const live = r?.source === "live";
+    
     if (valid(r)) {
-      const n: Scenario = { id: `${live ? "ai" : "demo"}-${Date.now()}`, title: r.title, story: r.story, choices: r.choices.slice(0, 3), signs: [] };
+      const n: Scenario = { id: `demo-${Date.now()}`, title: r.title, story: r.story, choices: r.choices.slice(0, 3), signs: [] };
       setList((l) => [...l, n]); go(list.length);
     } else setNote("No more new scenarios to show right now. Try one of the others.");
   };
@@ -53,7 +53,7 @@ export default function Scenarios() {
       <article className="card overflow-hidden !p-0" aria-labelledby="sc-title">
         <Reveal className="grid gap-6 p-5 sm:p-8 lg:grid-cols-2 lg:gap-x-12" deps={[i]}>
           <div className="space-y-6">
-          <h2 id="sc-title" className="text-3xl font-bold md:text-4xl">{sc.title}{(sc.id.startsWith("ai-") || sc.id.startsWith("demo-")) && <span className="ml-3 inline-block rounded-md bg-sun px-3 py-0.5 align-middle font-sans text-base font-bold text-brand-dark">{sc.id.startsWith("ai-") ? "Written live by AI" : "Example AI output, pre-written for this demo"}</span>}</h2>
+          <h2 id="sc-title" className="text-3xl font-bold md:text-4xl">{sc.title}{(sc.id.startsWith("ai-") || sc.id.startsWith("demo-")) && <span className="ml-3 inline-block rounded-md bg-sun px-3 py-0.5 align-middle font-sans text-base font-bold text-brand-dark">Pre-written example</span>}</h2>
           <p className="border-l-4 border-sun py-1 pl-4 text-lg leading-relaxed sm:text-xl">{sc.story}</p>
           </div>
           <div className="space-y-6">
@@ -77,7 +77,7 @@ export default function Scenarios() {
             <button className="btn" disabled={i === 0} onClick={() => go(i - 1)}><Icon name="back" />Previous</button>
             <button className="btn btn-primary" disabled={i === list.length - 1} onClick={() => go(i + 1)}>Next<Icon name="arrow" /></button>
           </div>
-          <button className="btn btn-ghost !text-brand" disabled={busy} onClick={generate}><Icon name="spark" />{busy ? "Writing…" : "Write me a new scenario"}</button>
+          <button className="btn btn-ghost !text-brand" disabled={busy} onClick={generate}><Icon name="spark" />{busy ? "Loading…" : "Another scenario"}</button>
         </div>
       </article>
       <WaitGo busy={busy} className="mt-3" />

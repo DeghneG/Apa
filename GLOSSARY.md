@@ -22,9 +22,8 @@
 
 **Signed dialogue**: A short exchange shown as a chain of recordings. Each one unlocks at a conversation level.
 
-**Example AI output**: A hand-written stand-in for AI text, labelled as pre-written, shown when no live AI answer is available.
+**Pre-written example**: Text written in advance by the team for scenarios, quiz feedback and etiquette, labelled as pre-written. No AI service is called.
 
-**Written live by AI**: Text the AI model wrote just now. It never describes or judges a sign.
 
 **Reviewer**: A Deaf signer or FSL teacher who checks the recordings. Only a reviewer's approval makes a sign Verified.
 

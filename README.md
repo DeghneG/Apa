@@ -6,7 +6,7 @@ Next.js + Tailwind + GSAP. Progress is stored in the browser (localStorage). Dep
 ## Run
     npm install
     npm run dev          # http://localhost:3000
-Optional: copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY`. Without it, the app uses built-in human-written content and the AI buttons say the helper is unavailable.
+No API keys or environment variables are needed.
 On Vercel, add the same variable under Project Settings → Environment Variables.
 
 ## Sign clips (make-or-break)
@@ -20,9 +20,8 @@ Signs the dataset lacks (sorry, please, help, goodbye, classroom words) are deli
 
 ## Responsible AI
 - Signs come only from verified human recordings. AI never generates, describes or judges signs.
-- AI only writes scenarios, varies quiz question wording, explains etiquette, and gives encouraging feedback (`app/api/ai/route.ts`, system prompt forbids describing signs).
-- Every AI call has a human-written fallback. Every AI-style text on screen is labelled: **"Written live by AI"** when the model wrote it just now, or **"Example AI output, pre-written for this demo"** when it is one of our hand-written examples (`lib/demo.ts`).
-- **Demo mode is automatic.** With no `ANTHROPIC_API_KEY`, or when a live call fails or hits a limit, the app shows the labelled examples. Set the key (Vercel → Environment Variables, or `.env.local`) and the same screens switch to live answers with no code change. Never put the key in code.
+- No AI service is called. The app has no API key and no AI route.
+- Scenario, quiz-feedback and etiquette examples are hand-written in `lib/demo.ts` and labelled **"Pre-written example"**.
 
 ## Accessibility
 High-contrast palette, 56px+ touch targets, visible focus rings, skip link, captions on every clip, `aria-live` feedback, and a Reduce-motion toggle (also follows the OS setting; GSAP is skipped when on).

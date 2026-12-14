@@ -50,7 +50,7 @@ export default function Quiz() {
       <span className="stamp">Quiz complete</span>
       <h1 className="text-5xl md:text-6xl">You got <span className="pencil">{score}</span> of {qs.length}</h1>
       <p className="measure text-xl" aria-live="polite">{msg}</p>
-      {msgSrc && <p className="text-sm font-bold text-ink-soft">{msgSrc === "live" ? "Written live by AI" : "Example AI output, pre-written for this demo"}</p>}
+      {msgSrc && <p className="text-sm font-bold text-ink-soft">Pre-written example</p>}
       <button className="btn btn-primary" onClick={start}>Play again</button>
     </div>
   );

@@ -1,7 +1,6 @@
 import { DEMO_ETIQUETTE, DEMO_FEEDBACK, DEMO_SCENARIOS } from "./demo";
 
-// "live" = written by the AI model just now. "example" = pre-written by us, shown when the live helper isn't available.
-export type AiSource = "live" | "example";
+export type AiSource = "example";
 
 function example(payload: Record<string, unknown>): object | null {
   switch (payload.kind) {
@@ -22,15 +21,8 @@ function example(payload: Record<string, unknown>): object | null {
   }
 }
 
-// Asks the live AI first. If that fails for any reason, falls back to a hand-written example, and says which one it is.
+// No AI service is called. Every answer is a pre-written example from lib/demo.ts, and the screens say so.
 export async function ai<T>(payload: Record<string, unknown>): Promise<(T & { source: AiSource }) | null> {
-  try {
-    const r = await fetch("/api/ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-    if (r.ok) {
-      const j = await r.json();
-      if (!j.unavailable) return { ...j, source: "live" } as T & { source: AiSource };
-    }
-  } catch { /* fall through to the example */ }
   const ex = example(payload);
   return ex ? ({ ...ex, source: "example" } as T & { source: AiSource }) : null;
 }
