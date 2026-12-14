@@ -1,0 +1,8 @@
+node_modules
+.next
+.env*.local
+scripts/.cache
+clips-review
+
+tsconfig.tsbuildinfo
+.claude/settings.local.json

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamay Kaklase — mockup B: Patchwork quilt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Patrick+Hand&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--chambray:#d9e3f2;--indigo:#232d68;--indigo-2:#37448f;--ochre:#e8a93a;--brick:#b23d2b;--teal:#1b7473;--linen:#f4f6fb;--thread:#e23a2a;--text:#161d45}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--chambray);color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;line-height:1.55;
+  background-image:repeating-linear-gradient(0deg,rgba(35,45,104,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(35,45,104,.05) 0 1px,transparent 1px 4px)}
+::selection{background:var(--ochre);color:var(--indigo)}
+:focus-visible{outline:4px solid var(--thread);outline-offset:3px;border-radius:6px}
+a{color:inherit}
+.stitch{outline:2px dashed var(--thread);outline-offset:-9px}
+.hl{font-family:"Big Shoulders Display",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.92}
+.label{font-family:"Patrick Hand",cursive}
+header.top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;max-width:80rem;margin:0 auto;padding:1rem 1.2rem}
+.brand{font:800 2rem "Big Shoulders Display";text-transform:uppercase;text-decoration:none;color:var(--indigo);margin-right:auto;letter-spacing:.02em}
+nav{display:flex;gap:.5rem;flex-wrap:wrap}
+nav a{font-weight:700;text-decoration:none;min-height:56px;display:inline-flex;align-items:center;padding:.4rem 1.2rem;background:var(--linen);color:var(--indigo);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,.7rem 50%);padding-left:1.7rem}
+nav a:hover{background:var(--ochre)}
+main{max-width:80rem;margin:0 auto;padding:0 1.2rem 4rem}
+.quilt{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(7.2rem,auto);gap:.55rem}
+.p{position:relative;padding:1.3rem;overflow:hidden}
+.p.hero{grid-column:span 7;grid-row:span 3;background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:2rem}
+.p.hero h1{margin:0;font-size:clamp(3rem,7.6vw,7rem)}
+.p.hero h1 em{font-style:normal;color:var(--ochre)}
+.p.hero p{margin:1rem 0 1.3rem;max-width:32rem;font-size:1.15rem;color:#e6ebfa}
+.btn{display:inline-flex;align-items:center;gap:.8rem;min-height:60px;padding:.5rem 1.8rem;border-radius:999px;background:var(--brick);color:#fff;font:700 1.15rem "Atkinson Hyperlegible Next";text-decoration:none;outline:2px dashed #fff;outline-offset:-7px}
+.btn:hover{background:#cf4a36}
+.p.clip{grid-column:span 5;grid-row:span 3;background:#0c1240;padding:.6rem;display:flex;flex-direction:column}
+.p.clip video{width:100%;flex:1;min-height:0;object-fit:cover;background:#0c1240;display:block}
+.p.clip .cap{padding:.7rem .5rem .4rem;color:#fff}
+.p.clip .cap b{font:800 2rem "Big Shoulders Display";text-transform:uppercase;letter-spacing:.02em}
+.p.clip .cap small{display:block;color:#c8d2f3;font-size:.8rem;line-height:1.35}
+.badge{position:absolute;left:1.1rem;top:1.1rem;background:var(--ochre);color:var(--indigo);font-weight:800;font-size:.85rem;padding:.15rem .7rem;border-radius:99px;z-index:2}
+.p.s{grid-column:span 3;grid-row:span 2}
+.p.s.ochre{background:var(--ochre);color:var(--indigo)}
+.p.s.stripe{background:repeating-linear-gradient(90deg,var(--linen) 0 14px,#c4d3ec 14px 22px);color:var(--indigo)}
+.p.s.brick{background:var(--brick);color:#fff}
+.p.s.teal{background:var(--teal);color:#fff}
+.p.s h3{margin:0;font-size:2.6rem}
+.p.s .label{font-size:1.4rem;margin-top:.3rem;display:block}
+.p.s video{position:absolute;right:.8rem;bottom:.8rem;width:5.6rem;height:5.6rem;object-fit:cover;border-radius:.4rem;border:2px solid rgba(255,255,255,.85)}
+.p.wide{grid-column:span 12;grid-row:span 1;background:var(--linen);color:var(--indigo)}
+.p.wide p{font-size:1.15rem;max-width:44rem;margin:.4rem 0 0}
+.p.wide h3{margin:0;font-size:2.4rem}
+section{margin-top:4.5rem}
+h2{margin:0 0 .5rem;font-size:clamp(2.6rem,5vw,4.4rem);color:var(--indigo)}
+.sub{max-width:36rem;font-size:1.15rem;margin:0 0 1.6rem}
+.grid22{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4rem,1fr));gap:.5rem}
+.sq{aspect-ratio:1;padding:.6rem;display:flex;align-items:flex-end;font-family:"Patrick Hand";font-size:1.05rem;line-height:1.1;color:#fff}
+.sq.f1{background:var(--indigo)}.sq.f2{background:var(--ochre);color:var(--indigo)}.sq.f3{background:var(--brick)}.sq.f4{background:var(--teal)}
+.sq.f5{background:repeating-linear-gradient(90deg,var(--linen) 0 10px,#c4d3ec 10px 16px);color:var(--indigo)}.sq.f6{background:var(--indigo-2)}
+.sq.empty{background:transparent;color:#4c5a99;outline:2px dashed #8d9bc9;outline-offset:-4px}
+.sq.done{outline:2px dashed var(--thread);outline-offset:-6px}
+.lvl{display:inline-flex;align-items:center;gap:.9rem;background:var(--indigo);color:#fff;padding:.4rem 1.3rem .4rem .5rem;border-radius:99px;margin-bottom:1.2rem;font-weight:700}
+.lvl b{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--ochre);color:var(--indigo);font:800 1.7rem "Big Shoulders Display"}
+.talk{display:grid;grid-template-columns:5fr 7fr;gap:.55rem}
+.talk .story{background:var(--indigo);color:#fff;padding:2rem}
+.talk .story p{font-size:1.2rem;margin:.6rem 0 0}
+.opts{display:grid;gap:.55rem}
+.opt{display:flex;gap:1rem;align-items:center;min-height:64px;padding:1rem 1.4rem;text-align:left;font:700 1.1rem "Atkinson Hyperlegible Next";cursor:pointer;border:0;color:var(--indigo);background:var(--linen);outline:2px dashed #8d9bc9;outline-offset:-7px}
+.opt:hover{background:var(--ochre)}
+.opt.on{background:var(--teal);color:#fff;outline-color:#fff}
+.opt .l{font:800 2.2rem "Big Shoulders Display";width:1.6rem;flex:none}
+.fb{background:var(--linen);padding:1.2rem 1.4rem;font-family:"Patrick Hand";font-size:1.4rem;color:var(--brick);line-height:1.25}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+.tag{background:var(--linen);padding:1.6rem 1.4rem 1.4rem;position:relative}
+.tag::before{content:"";position:absolute;left:1.4rem;top:.7rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--chambray);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.tag h3{margin:1rem 0 .3rem;font-size:2.2rem;color:var(--indigo)}
+.tag p{margin:0}
+footer{max-width:80rem;margin:0 auto;padding:1rem 1.2rem 3rem;font-size:.95rem;color:#2f3a7a}
+@media (max-width:900px){
+ .p.hero{grid-column:span 12;grid-row:auto}.p.clip{grid-column:span 12;grid-row:auto;height:22rem}.p.s{grid-column:span 6;min-height:11rem}.p.wide{grid-column:span 12}
+ .talk,.tags{grid-template-columns:1fr}
+}
+</style></head><body>
+<header class="top"><a class="brand" href="#">Kamay Kaklase</a>
+ <nav aria-label="Main"><a href="#">Signs</a><a href="#">Scenarios</a><a href="#">Quiz</a><a href="#">Etiquette</a><a href="#">Progress</a></nav></header>
+<main>
+ <div class="quilt">
+  <div class="p hero stitch">
+   <h1 class="hl">A new Deaf classmate joined. <em>Say hello.</em></h1>
+   <div><p>For <strong>hearing</strong> classmates, teachers and school staff. Learn a few Filipino Sign Language signs and the habits that make a Deaf student feel included.</p>
+   <a class="btn" href="#">Start with 22 signs →</a></div>
+  </div>
+  <figure class="p clip" style="margin:0">
+   <span class="badge">Unverified</span>
+   <video src="../public/clips/hello.mp4" muted loop autoplay playsinline aria-label="Video of the sign for Hello"></video>
+   <figcaption class="cap"><b>Hello · Kumusta</b><small>Caption: signer says “Hello”. FSL-105 dataset, Mendeley Data v2 (CC BY 4.0). Not yet reviewed by a Deaf signer or FSL teacher.</small></figcaption>
+  </figure>
+  <div class="p s ochre stitch"><h3 class="hl">Salamat</h3><span class="label">Thank you</span><video src="../public/clips/thank-you.mp4" muted loop autoplay playsinline aria-label="Thank you"></video></div>
+  <div class="p s stripe stitch"><h3 class="hl">Oo</h3><span class="label">Yes</span><video src="../public/clips/yes.mp4" muted loop autoplay playsinline aria-label="Yes"></video></div>
+  <div class="p s teal stitch"><h3 class="hl">Dahan-dahan</h3><span class="label">Slow</span><video src="../public/clips/slow.mp4" muted loop autoplay playsinline aria-label="Slow"></video></div>
+  <div class="p s brick stitch"><h3 class="hl">Naiintindihan ko</h3><span class="label">I understand</span><video src="../public/clips/understand.mp4" muted loop autoplay playsinline aria-label="I understand"></video></div>
+  <div class="p wide stitch"><h3 class="hl">Not sure where to start?</h3><p>Write it down, wave and smile. Every sign you learn is one more patch on the quilt you're making together.</p></div>
+ </div>
+
+ <section aria-labelledby="pr">
+  <h2 id="pr" class="hl">Your quilt, patch by patch</h2>
+  <p class="sub">Each sign you learn gets stitched in. Fill all 22 to finish the quilt.</p>
+  <div class="lvl"><b>2</b>Level 2 · Polite classmate · 9 of 22 signs</div>
+  <div class="grid22">
+   <div class="sq f1 done">Hello</div><div class="sq f2 done">Thank you</div><div class="sq f3 done">Yes</div><div class="sq f4 done">No</div>
+   <div class="sq f5 done">You're welcome</div><div class="sq f6 done">Slow</div><div class="sq f3 done">I know</div><div class="sq f1 done">Fast</div>
+   <div class="sq f2 done">Deaf</div>
+   <div class="sq empty">Good morning</div><div class="sq empty">How are you?</div><div class="sq empty">I'm fine</div><div class="sq empty">Good afternoon</div>
+   <div class="sq empty">Good evening</div><div class="sq empty">See you tomorrow</div><div class="sq empty">Nice to meet you</div><div class="sq empty">I understand</div>
+   <div class="sq empty">I don't understand</div><div class="sq empty">I don't know</div><div class="sq empty">Correct</div><div class="sq empty">Wrong</div><div class="sq empty">Hard of hearing</div>
+  </div>
+ </section>
+
+ <section aria-labelledby="sc">
+  <h2 id="sc" class="hl">What do you do?</h2>
+  <div class="talk">
+   <div class="story stitch"><h3 class="hl" style="font-size:2.4rem;margin:0;color:var(--ochre)">A Deaf classmate joins your group project</h3><p>Your teacher puts a new Deaf classmate, Mika, in your group. Nobody knows any sign language. Everyone is quiet and looking at each other.</p></div>
+   <div class="opts" role="group" aria-label="Your choices">
+    <button class="opt on"><span class="l">A</span>Wave, smile, and sign “Hello”, and write “Hello, I'm Ana” on paper.</button>
+    <button class="opt"><span class="l">B</span>Say loudly and slowly, “HELLO. WELCOME TO OUR GROUP.”</button>
+    <button class="opt"><span class="l">C</span>Ask the teacher to tell you what to do and wait.</button>
+    <div class="fb">Lovely. A wave, a smile and writing it down shows you want to include Mika right away.</div>
+   </div>
+  </div>
+ </section>
+
+ <section aria-labelledby="et">
+  <h2 id="et" class="hl">Three habits to sew in first</h2>
+  <div class="tags">
+   <div class="tag"><h3 class="hl">Get attention gently</h3><p>Wave in their line of sight or lightly tap the shoulder. Don't shout.</p></div>
+   <div class="tag"><h3 class="hl">Face the person</h3><p>Stand where they can see your face and hands. Don't talk to the board.</p></div>
+   <div class="tag"><h3 class="hl">Say when you don't understand</h3><p>Then write, gesture or draw. Don't nod to avoid awkwardness.</p></div>
+  </div>
+ </section>
+</main>
+<footer>Every sign is a recording of a human FSL signer (FSL-105 dataset, CC BY 4.0). Signs are marked Unverified until a Deaf signer or FSL teacher has reviewed them. AI never creates or judges signs.</footer>
+</body></html>

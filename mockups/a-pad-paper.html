@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamay Kaklase — mockup A: Pad paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14238a;--ink-deep:#0c1660;--rule:#bcd0ee;--margin:#e2506a;--pencil:#f7c52e;--paper:#fbfcff;--pen-red:#c4122f;--text:#1a2144;}
+*{box-sizing:border-box}
+html{font-size:18px;scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;line-height:1.55;
+  background:
+   linear-gradient(90deg,transparent 0 calc(5.2rem - 1px),var(--margin) calc(5.2rem - 1px) calc(5.2rem + 1px),transparent calc(5.2rem + 1px)),
+   repeating-linear-gradient(180deg,var(--paper) 0 calc(2.1rem - 1px),var(--rule) calc(2.1rem - 1px) 2.1rem);
+  background-attachment:local;min-height:100vh}
+::selection{background:var(--pencil);color:var(--ink-deep)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:6px}
+a{color:inherit}
+.hand{font-family:Kalam,cursive}
+/* binder holes */
+.holes{position:fixed;left:1.1rem;top:0;bottom:0;width:1.6rem;display:flex;flex-direction:column;justify-content:space-around;padding:3rem 0;pointer-events:none}
+.holes i{width:1.5rem;height:1.5rem;border-radius:50%;background:#e8eef9;box-shadow:inset 0 2px 4px rgba(20,35,138,.25)}
+header.top{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:.9rem 1.5rem .5rem 6.5rem}
+.brand{font-family:Kalam;font-weight:700;font-size:1.7rem;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a{font-weight:700;text-decoration:none;color:var(--ink-deep);padding:.8rem 1rem;min-height:56px;display:inline-flex;align-items:center;border-radius:.6rem}
+nav a:hover{background:var(--pencil)}
+main{padding:0 1.5rem 4rem 6.5rem;max-width:78rem}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;padding-top:2.2rem;align-items:start}
+h1{font-family:Kalam;font-weight:700;color:var(--ink);font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:1.12;margin:0 0 1rem;letter-spacing:-.01em}
+h1 mark{background:linear-gradient(transparent 40%,var(--pencil) 40% 88%,transparent 88%);color:inherit;padding:0 .15em;line-height:1;display:inline-block}
+.lede{font-size:1.2rem;max-width:34rem;margin:0 0 1.4rem}
+.cta{display:inline-flex;align-items:center;gap:.9rem;min-height:60px;padding:.4rem 1.6rem .4rem 1.1rem;font:700 1.15rem "Atkinson Hyperlegible Next";color:var(--ink-deep);text-decoration:none;
+  background:var(--pencil);clip-path:polygon(0 0,calc(100% - 1.2rem) 0,100% 50%,calc(100% - 1.2rem) 100%,0 100%);padding-right:2.6rem}
+.cta:hover{background:#ffd957}
+.cta svg{width:22px;height:22px}
+/* taped clip */
+.taped{position:relative;background:#fff;padding:.7rem .7rem 1rem;box-shadow:0 2px 3px rgba(12,22,96,.12),0 18px 30px -12px rgba(12,22,96,.35);transform:rotate(1.6deg);margin-top:.5rem}
+.taped::before,.taped::after{content:"";position:absolute;top:-.7rem;width:5rem;height:1.5rem;background:rgba(247,197,46,.72)}
+.taped::before{left:.6rem;transform:rotate(-6deg)}.taped::after{right:.6rem;transform:rotate(5deg)}
+.taped video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0c1660}
+.taped .tag{position:absolute;left:1.2rem;top:1.2rem;background:var(--pencil);color:var(--ink-deep);font-weight:800;font-size:.85rem;padding:.15rem .7rem;border-radius:99px}
+.taped p{margin:.6rem .3rem 0;font-family:Kalam;font-size:1.5rem;color:var(--ink);line-height:1.2}
+.taped small{display:block;font:400 .8rem "Atkinson Hyperlegible Next";color:#4a5688;margin:.3rem .3rem 0}
+.redpen{font-family:Kalam;color:var(--pen-red);font-size:1.25rem;transform:rotate(-3deg);display:inline-block;margin:1.4rem 0 0 .5rem;max-width:21rem;line-height:1.25}
+section{margin-top:4.2rem}
+h2{font-family:Kalam;font-weight:700;color:var(--ink);font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:0 0 .6rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.choice{display:flex;gap:1rem;align-items:flex-start;width:100%;text-align:left;font:700 1.1rem "Atkinson Hyperlegible Next";color:var(--text);background:rgba(255,255,255,.7);border:2px solid var(--ink);border-radius:.4rem;padding:.9rem 1.1rem;min-height:60px;cursor:pointer;margin-bottom:.8rem}
+.choice:hover{background:var(--pencil)}
+.choice b.box{flex:none;width:1.6rem;height:1.6rem;border:2px solid var(--ink);border-radius:.2rem;margin-top:.1rem;display:grid;place-items:center;font-family:Kalam;color:var(--ink)}
+.choice.on{background:#fff6d4}.choice.on b.box::after{content:"✓";font-size:1.4rem;line-height:1}
+.feedback{font-family:Kalam;color:var(--pen-red);font-size:1.4rem;line-height:1.3;margin:.6rem 0 0;transform:rotate(-1deg)}
+.checklist{list-style:none;margin:0;padding:0;columns:2;column-gap:2.5rem;font-family:Kalam;font-size:1.5rem;color:var(--ink)}
+.checklist li{break-inside:avoid;display:flex;gap:.7rem;align-items:center;height:2.1rem}
+.checklist li i{width:1.2rem;height:1.2rem;border:2px solid var(--ink);border-radius:.2rem;flex:none;font-style:normal;display:grid;place-items:center;font-size:1.1rem}
+.checklist li.done{text-decoration:line-through;text-decoration-color:var(--pen-red);text-decoration-thickness:2px}
+.stamp{display:inline-block;font:800 1.05rem "Atkinson Hyperlegible Next";letter-spacing:.06em;text-transform:uppercase;color:var(--pen-red);border:3px solid var(--pen-red);padding:.3rem .9rem;border-radius:.3rem;transform:rotate(-4deg)}
+.levelrow{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.margin-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;margin-top:1rem}
+.margin-notes p{margin:0;font-family:Kalam;font-size:1.35rem;line-height:1.3;color:var(--pen-red)}
+.margin-notes strong{display:block;font-size:1.7rem;color:var(--ink)}
+footer{padding:2rem 1.5rem 3rem 6.5rem;font-size:.95rem;color:#3d4880;max-width:60rem}
+@media (max-width:860px){
+  body{background:
+   linear-gradient(90deg,transparent 0 calc(2.4rem - 1px),var(--margin) calc(2.4rem - 1px) calc(2.4rem + 1px),transparent calc(2.4rem + 1px)),
+   repeating-linear-gradient(180deg,var(--paper) 0 calc(2.1rem - 1px),var(--rule) calc(2.1rem - 1px) 2.1rem)}
+  .holes{display:none}header.top,main,footer{padding-left:3.2rem;padding-right:1rem}
+  .hero,.two{grid-template-columns:1fr;gap:2rem}.margin-notes{grid-template-columns:1fr}.checklist{columns:1}
+}
+</style></head><body>
+<div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><a class="brand" href="#">Kamay Kaklase</a>
+ <nav aria-label="Main"><a href="#">Signs</a><a href="#">Scenarios</a><a href="#">Quiz</a><a href="#">Etiquette</a><a href="#">Progress</a></nav></header>
+<main>
+ <div class="hero">
+  <div>
+   <h1>A new Deaf classmate joined. Say <mark>hello.</mark></h1>
+   <p class="lede">For <strong>hearing</strong> classmates, teachers and school staff. Learn a few Filipino Sign Language signs and the habits that make a Deaf student feel included.</p>
+   <a class="cta" href="#">Start with 22 signs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <span class="redpen">Can't sign yet? Writing it down counts too. Start there.</span>
+  </div>
+  <figure class="taped" style="margin:0">
+   <video src="../public/clips/hello.mp4" muted loop autoplay playsinline aria-label="Video of the sign for Hello"></video>
+   <span class="tag">Unverified</span>
+   <p>Hello <span style="color:#e2506a">·</span> Kumusta</p>
+   <small>Caption: signer says “Hello”. Source: FSL-105 dataset, Mendeley Data v2 (CC BY 4.0). Not yet reviewed by a Deaf signer or FSL teacher.</small>
+  </figure>
+ </div>
+
+ <section class="two" aria-labelledby="sc">
+  <div>
+   <h2 id="sc">What do you do?</h2>
+   <p class="lede" style="font-size:1.1rem">Your teacher puts a new Deaf classmate, Mika, in your group. Nobody knows any sign language. Everyone is quiet and looking at each other.</p>
+  </div>
+  <div role="group" aria-label="Your choices">
+   <button class="choice on"><b class="box"></b>Wave, smile, and sign “Hello”, and write “Hello, I'm Ana” on paper.</button>
+   <button class="choice"><b class="box"></b>Say loudly and slowly, “HELLO. WELCOME TO OUR GROUP.”</button>
+   <button class="choice"><b class="box"></b>Ask the teacher to tell you what to do and wait.</button>
+   <p class="feedback">Lovely. A wave, a smile and writing it down shows you want to include Mika right away.</p>
+  </div>
+ </section>
+
+ <section aria-labelledby="pr">
+  <div class="levelrow"><h2 id="pr" style="margin:0">Your signs so far</h2><span class="stamp">Level 2 · Polite classmate</span></div>
+  <ul class="checklist">
+   <li class="done"><i>✓</i>Hello</li><li class="done"><i>✓</i>Thank you</li><li class="done"><i>✓</i>Yes</li><li class="done"><i>✓</i>No</li>
+   <li class="done"><i>✓</i>You're welcome</li><li class="done"><i>✓</i>Slow</li><li class="done"><i>✓</i>I know</li><li class="done"><i>✓</i>Fast</li>
+   <li class="done"><i>✓</i>Deaf</li><li><i></i>Good morning</li><li><i></i>How are you?</li><li><i></i>I'm fine</li>
+  </ul>
+  <p class="lede" style="margin-top:1rem;font-size:1.05rem">5 more signs unlock level 3 and a new signed dialogue.</p>
+ </section>
+
+ <section aria-labelledby="et">
+  <h2 id="et">Before you start, three habits</h2>
+  <div class="margin-notes">
+   <p><strong>Get their attention gently.</strong>Wave in their line of sight or lightly tap the shoulder. Don't shout.</p>
+   <p><strong>Face the person.</strong>Stand where they can see your face and hands. Don't talk to the board.</p>
+   <p><strong>Say when you don't understand.</strong>Then write, gesture or draw. Don't nod to avoid awkwardness.</p>
+  </div>
+ </section>
+</main>
+<footer>Every sign is a recording of a human FSL signer (FSL-105 dataset, CC BY 4.0). Signs are marked Unverified until a Deaf signer or FSL teacher has reviewed them. AI never creates or judges signs.</footer>
+</body></html>

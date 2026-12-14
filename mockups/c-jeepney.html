@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamay Kaklase — mockup C: Jeepney route board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#0d3bb0;--cobalt-d:#08246f;--red:#d8222b;--yellow:#ffcb1f;--chrome:#cdd5df;--chrome-d:#8f9bab;--white:#fff;--black:#0b0f1e}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--cobalt);color:var(--black);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;line-height:1.5}
+::selection{background:var(--yellow);color:var(--black)}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+.slab{font-family:"Alfa Slab One",serif;font-weight:400;line-height:1.02}
+.cond{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.chrome{height:12px;background:linear-gradient(180deg,#f4f7fb,var(--chrome) 45%,var(--chrome-d) 55%,#e8edf3);}
+.chev{height:26px;background:repeating-linear-gradient(135deg,var(--red) 0 22px,var(--yellow) 22px 44px,var(--cobalt-d) 44px 66px)}
+header.top{background:var(--cobalt-d)}
+.bar{max-width:80rem;margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem 1.2rem}
+.brand{font:400 1.7rem "Alfa Slab One";color:var(--yellow);text-decoration:none;margin-right:auto;line-height:1}
+.brand small{display:block;font:700 .75rem "Barlow Condensed";letter-spacing:.14em;color:#c9d6f7;text-transform:uppercase;margin-top:.2rem}
+nav{display:flex;gap:.5rem;flex-wrap:wrap}
+nav a{font:800 1.15rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em;text-decoration:none;min-height:56px;display:inline-flex;align-items:center;padding:.3rem 1.1rem;background:var(--yellow);color:var(--black);border:3px solid var(--black);border-radius:.3rem}
+nav a:hover{background:var(--white)}
+main{max-width:80rem;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+.cab{display:grid;grid-template-columns:1.25fr .75fr;gap:1.2rem;align-items:stretch}
+.board{background:var(--white);border:6px solid var(--black);border-radius:.6rem;padding:1.6rem 1.8rem 1.8rem;position:relative}
+.board::before{content:"";position:absolute;inset:7px;border:2px solid var(--red);border-radius:.3rem;pointer-events:none}
+.board .dest{font:800 1.05rem "Barlow Condensed";letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+.board h1{margin:.2rem 0 0;font-size:clamp(2.8rem,6.4vw,5.8rem);color:var(--black)}
+.board h1 span{color:var(--cobalt)}
+.board h1 .hi{display:inline-block;background:var(--red);color:var(--white);padding:.02em .22em .08em;border-radius:.15em;margin-top:.1em}
+.board p{font-size:1.15rem;max-width:34rem;margin:1.1rem 0 1.4rem}
+.fare{display:inline-flex;align-items:center;gap:1rem;min-height:64px;padding:.4rem 1.6rem;background:var(--yellow);color:var(--black);border:4px solid var(--black);border-radius:.4rem;font:800 1.55rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em;text-decoration:none;box-shadow:0 6px 0 -2px var(--black)}
+.fare:hover{background:var(--white)}
+.wind{background:var(--cobalt-d);border:8px solid var(--chrome);border-radius:48% 48% .8rem .8rem/22% 22% .8rem .8rem;padding:1rem;display:flex;flex-direction:column;box-shadow:0 0 0 4px var(--black),0 16px 30px -10px rgba(0,0,0,.5);overflow:hidden}
+.wind video{width:100%;flex:1;min-height:14rem;object-fit:cover;border-radius:2rem 2rem .3rem .3rem;background:#000;display:block;margin-top:1rem}
+.wind figcaption{color:#fff;padding:.7rem .4rem .1rem}
+.wind figcaption b{font:800 2rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.03em;color:var(--yellow)}
+.wind figcaption small{display:block;color:#c9d6f7;font-size:.8rem;line-height:1.35}
+.badge{align-self:center;background:var(--yellow);color:var(--black);font:800 .9rem "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;padding:.15rem .9rem;border-radius:.2rem;border:2px solid var(--black)}
+section{margin-top:3.2rem}
+h2{margin:0 0 .4rem;font-size:clamp(2.2rem,4.4vw,3.6rem);color:var(--yellow)}
+.sub{color:#dbe5ff;max-width:36rem;font-size:1.15rem;margin:0 0 1.6rem}
+/* route */
+.route{background:var(--white);border:6px solid var(--black);border-radius:.6rem;padding:1.6rem 1.8rem 2rem;overflow-x:auto}
+.route .lv{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.route .lv b{display:grid;place-items:center;width:3.2rem;height:3.2rem;background:var(--red);color:#fff;border-radius:50%;font:400 1.8rem "Alfa Slab One"}
+.route .lv span{font:800 1.5rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em}
+.line{position:relative;display:flex;gap:0;min-width:56rem;padding:3.2rem 0 9.5rem}
+.line::before{content:"";position:absolute;left:0;right:0;top:calc(3.2rem + 9px);height:10px;background:repeating-linear-gradient(90deg,var(--black) 0 18px,transparent 18px 26px)}
+.line::after{content:"";position:absolute;left:0;top:calc(3.2rem + 9px);height:10px;width:calc(var(--done) * 1%);background:var(--red)}
+.stop{position:relative;flex:1;min-width:0}
+.stop i{position:absolute;left:50%;top:0;width:28px;height:28px;margin:-0px 0 0 -14px;border-radius:50%;background:var(--white);border:5px solid var(--black)}
+.stop.on i{background:var(--red);border-color:var(--black)}
+.stop span{position:absolute;top:2.3rem;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;white-space:nowrap;font:700 1.05rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em}
+.stop.on span{color:var(--black)}.stop:not(.on) span{color:#5a6486}
+.lvl-stop i{border-radius:.2rem;transform:rotate(45deg)}
+.talk{display:grid;grid-template-columns:5fr 7fr;gap:1.2rem}
+.story{background:var(--yellow);border:6px solid var(--black);border-radius:.6rem;padding:1.6rem 1.8rem}
+.story h3{margin:0 0 .6rem;font-size:2.2rem}
+.story p{margin:0;font-size:1.15rem}
+.opts{display:grid;gap:.8rem}
+.opt{display:flex;gap:1rem;align-items:center;min-height:68px;text-align:left;padding:.9rem 1.3rem;font:700 1.1rem "Atkinson Hyperlegible Next";background:var(--white);color:var(--black);border:5px solid var(--black);border-radius:.5rem;cursor:pointer}
+.opt:hover{background:var(--yellow)}
+.opt.on{background:var(--chrome)}
+.opt .l{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;background:var(--black);color:var(--yellow);border-radius:50%;font:800 1.5rem "Barlow Condensed"}
+.fb{background:var(--cobalt-d);border:4px solid var(--chrome);border-radius:.5rem;color:#fff;padding:1rem 1.3rem;font-size:1.15rem}
+.fb b{color:var(--yellow);font:800 1.2rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.06em;margin-right:.5rem}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.sticker{background:var(--white);border:5px solid var(--black);border-radius:.5rem;padding:1.2rem 1.4rem 1.4rem;position:relative}
+.sticker::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--white) 12px 24px)}
+.sticker h3{margin:1.1rem 0 .1rem;font-size:2.4rem;color:var(--red);font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;line-height:.95}
+.sticker em{display:block;font:700 1rem "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);font-style:normal;margin-bottom:.5rem}
+.sticker p{margin:0}
+footer{background:var(--cobalt-d);color:#cfdaf7;padding:1.4rem 1.2rem 2.4rem;font-size:.95rem}
+footer p{max-width:80rem;margin:0 auto}
+@media (max-width:900px){.cab,.talk,.rules{grid-template-columns:1fr}.wind{border-radius:30% 30% .8rem .8rem/12% 12% .8rem .8rem}}
+</style></head><body>
+<header class="top"><div class="chev"></div><div class="bar"><a class="brand" href="#">Kamay Kaklase<small>Ruta: Hello ► Everyone</small></a>
+ <nav aria-label="Main"><a href="#">Signs</a><a href="#">Scenarios</a><a href="#">Quiz</a><a href="#">Etiquette</a><a href="#">Progress</a></nav></div><div class="chrome"></div></header>
+<main>
+ <div class="cab">
+  <div class="board">
+   <div class="dest">Destinasyon · Destination</div>
+   <h1 class="slab">A new Deaf classmate joined. <span class="hi">Say hello.</span></h1>
+   <p>For <strong>hearing</strong> classmates, teachers and school staff. Learn a few Filipino Sign Language signs and the habits that make a Deaf student feel included.</p>
+   <a class="fare" href="#">Start with 22 signs ►</a>
+  </div>
+  <figure class="wind" style="margin:0">
+   <span class="badge">Unverified</span>
+   <video src="../public/clips/hello.mp4" muted loop autoplay playsinline aria-label="Video of the sign for Hello"></video>
+   <figcaption><b>Hello · Kumusta</b><small>Caption: signer says “Hello”. FSL-105 dataset, Mendeley Data v2 (CC BY 4.0). Not yet reviewed by a Deaf signer or FSL teacher.</small></figcaption>
+  </figure>
+ </div>
+
+ <section aria-labelledby="pr">
+  <h2 id="pr" class="slab">Your route so far</h2>
+  <p class="sub">Every sign you learn is one more stop. Reach the next level to unlock a signed dialogue.</p>
+  <div class="route">
+   <div class="lv"><b>2</b><span>Level 2 · Polite classmate · 9 of 22 signs</span></div>
+   <div class="line" style="--done:65.4">
+    <div class="stop on"><i></i><span>Hello</span></div><div class="stop on"><i></i><span>Thank you</span></div><div class="stop on"><i></i><span>Yes</span></div>
+    <div class="stop on"><i></i><span>No</span></div><div class="stop on"><i></i><span>You're welcome</span></div><div class="stop on"><i></i><span>Slow</span></div>
+    <div class="stop on"><i></i><span>I know</span></div><div class="stop on"><i></i><span>Fast</span></div><div class="stop on"><i></i><span>Deaf</span></div>
+    <div class="stop"><i></i><span>Good morning</span></div><div class="stop"><i></i><span>How are you?</span></div><div class="stop"><i></i><span>I'm fine</span></div>
+    <div class="stop"><i></i><span>I understand</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section aria-labelledby="sc">
+  <h2 id="sc" class="slab">What do you do?</h2>
+  <div class="talk">
+   <div class="story"><h3 class="slab">A Deaf classmate joins your group project</h3><p>Your teacher puts a new Deaf classmate, Mika, in your group. Nobody knows any sign language. Everyone is quiet and looking at each other.</p></div>
+   <div class="opts" role="group" aria-label="Your choices">
+    <button class="opt on"><span class="l">A</span>Wave, smile, and sign “Hello”, and write “Hello, I'm Ana” on paper.</button>
+    <button class="opt"><span class="l">B</span>Say loudly and slowly, “HELLO. WELCOME TO OUR GROUP.”</button>
+    <button class="opt"><span class="l">C</span>Ask the teacher to tell you what to do and wait.</button>
+    <div class="fb"><b>Great choice</b>A wave, a smile and writing it down shows you want to include Mika right away.</div>
+   </div>
+  </div>
+ </section>
+
+ <section aria-labelledby="et">
+  <h2 id="et" class="slab">Paalala · Reminders</h2>
+  <div class="rules">
+   <div class="sticker"><h3>Huwag sumigaw</h3><em>Don't shout</em><p>Wave in their line of sight or lightly tap the shoulder to get attention.</p></div>
+   <div class="sticker"><h3>Humarap sa kausap</h3><em>Face the person</em><p>Stand where they can see your face and hands. Don't talk to the board.</p></div>
+   <div class="sticker"><h3>Magsabi kung hindi naiintindihan</h3><em>Say when you don't understand</em><p>Then write, gesture or draw. Don't nod to avoid awkwardness.</p></div>
+  </div>
+ </section>
+</main>
+<div class="chev"></div>
+<footer><p>Every sign is a recording of a human FSL signer (FSL-105 dataset, CC BY 4.0). Signs are marked Unverified until a Deaf signer or FSL teacher has reviewed them. AI never creates or judges signs.</p></footer>
+</body></html>
